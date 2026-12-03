@@ -1,0 +1,225 @@
+:root {
+  --primary: #6750a4;
+  --on-primary: #ffffff;
+  --primary-container: #eaddff;
+  --on-primary-container: #21005d;
+  --secondary-container: #e8def8;
+  --on-secondary-container: #1d192b;
+  --tertiary-container: #ffd8e4;
+  --on-tertiary-container: #31111d;
+  --surface: #fef7ff;
+  --surface-variant: #e7e0ec;
+  --on-surface-variant: #49454f;
+  --error: #b3261e;
+  --bg: #f8f9fa;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg);
+  color: #1c1b1f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 12px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--surface);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 680px;
+}
+
+/* Top Mode Chips */
+.mode-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.mode-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid #79747e;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.chip.active {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* Views */
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.hidden {
+  display: none !important;
+}
+
+/* Display Section */
+.display-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  flex: 1;
+  padding: 16px 8px;
+  min-height: 140px;
+}
+
+.expression-text {
+  font-size: 28px;
+  color: var(--on-surface-variant);
+  word-break: break-all;
+  text-align: right;
+  min-height: 38px;
+}
+
+.result-text {
+  font-size: 48px;
+  font-weight: 600;
+  color: #1c1b1f;
+  word-break: break-all;
+  text-align: right;
+}
+.result-text.error {
+  color: var(--error);
+  font-size: 24px;
+}
+
+/* History Bar */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  margin-bottom: 8px;
+}
+.history-clear {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Keypads */
+.keypad {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.btn {
+  border: none;
+  outline: none;
+  padding: 16px 0;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.08s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.btn:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-number {
+  background-color: #f3edf7;
+  color: #1d192b;
+}
+.btn-operator {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.btn-function {
+  background-color: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.btn-equals {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-sci {
+  background-color: var(--surface-variant);
+  color: var(--on-surface-variant);
+  font-size: 16px;
+}
+.span-2 {
+  grid-column: span 2;
+}
+
+/* ICT Cards */
+.ict-card {
+  background-color: var(--surface-variant);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ict-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.ict-row.selected {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+.ict-val {
+  font-family: monospace;
+  font-weight: 700;
+}

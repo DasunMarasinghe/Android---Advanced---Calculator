@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Advanced ICT & Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6750a4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Top Mode Selector Chips -->
+    <div class="mode-bar">
+      <button class="chip active" id="chip-STANDARD" onclick="setMode('STANDARD')">Standard</button>
+      <button class="chip" id="chip-SCIENTIFIC" onclick="setMode('SCIENTIFIC')">Scientific</button>
+      <button class="chip" id="chip-BASE" onclick="setMode('BASE')">Base (BIN/HEX)</button>
+      <button class="chip" id="chip-STORAGE" onclick="setMode('STORAGE')">Data Storage</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: STANDARD CALCULATOR -->
+    <!-- =================================================================== -->
+    <div class="view" id="view-STANDARD">
+      <div id="history-list"></div>
+      <div class="display-container">
+        <div class="expression-text"></div>
+        <div class="result-text"></div>
+      </div>
+
+      <div class="keypad grid-4">
+        <button class="btn btn-function span-2" onclick="onClear()">C</button>
+        <button class="btn btn-function" onclick="onDelete()">⌫</button>
+        <button class="btn btn-operator" onclick="onOperator('÷')">÷</button>
+
+        <button class="btn btn-number" onclick="onDigit('7')">7</button>
+        <button class="btn btn-number" onclick="onDigit('8')">8</button>
+        <button class="btn btn-number" onclick="onDigit('9')">9</button>
+        <button class="btn btn-operator" onclick="onOperator('×')">×</button>
+
+        <button class="btn btn-number" onclick="onDigit('4')">4</button>
+        <button class="btn btn-number" onclick="onDigit('5')">5</button>
+        <button class="btn btn-number" onclick="onDigit('6')">6</button>
+        <button class="btn btn-operator" onclick="onOperator('−')">−</button>
+
+        <button class="btn btn-number" onclick="onDigit('1')">1</button>
+        <button class="btn btn-number" onclick="onDigit('2')">2</button>
+        <button class="btn btn-number" onclick="onDigit('3')">3</button>
+        <button class="btn btn-operator" onclick="onOperator('+')">+</button>
+
+        <button class="btn btn-number span-2" onclick="onDigit('0')">0</button>
+        <button class="btn btn-number" onclick="onDigit('.')">.</button>
+        <button class="btn btn-equals" onclick="onEquals()">=</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SCIENTIFIC CALCULATOR -->
+    <!-- =================================================================== -->
+    <div class="view hidden" id="view-SCIENTIFIC">
+      <div class="display-container">
+        <div class="expression-text"></div>
+        <div class="result-text"></div>
+      </div>
+
+      <div class="keypad grid-5">
+        <button class="btn btn-sci" onclick="onTextSymbol('sin(')">sin</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('cos(')">cos</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('tan(')">tan</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('log(')">log</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('ln(')">ln</button>
+
+        <button class="btn btn-sci" onclick="onTextSymbol('√(')">√</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('^')">^</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('(')">(</button>
+        <button class="btn btn-sci" onclick="onTextSymbol(')')">)</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('%')">%</button>
+
+        <button class="btn btn-function span-2" onclick="onClear()">C</button>
+        <button class="btn btn-function" onclick="onDelete()">⌫</button>
+        <button class="btn btn-operator" onclick="onOperator('÷')">÷</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('π')">π</button>
+
+        <button class="btn btn-number" onclick="onDigit('7')">7</button>
+        <button class="btn btn-number" onclick="onDigit('8')">8</button>
+        <button class="btn btn-number" onclick="onDigit('9')">9</button>
+        <button class="btn btn-operator" onclick="onOperator('×')">×</button>
+        <button class="btn btn-sci" onclick="onTextSymbol('e')">e</button>
+
+        <button class="btn btn-number" onclick="onDigit('4')">4</button>
+        <button class="btn btn-number" onclick="onDigit('5')">5</button>
+        <button class="btn btn-number" onclick="onDigit('6')">6</button>
+        <button class="btn btn-operator" onclick="onOperator('−')">−</button>
+        <button class="btn btn-sci" style="visibility:hidden;"></button>
+
+        <button class="btn btn-number" onclick="onDigit('1')">1</button>
+        <button class="btn btn-number" onclick="onDigit('2')">2</button>
+        <button class="btn btn-number" onclick="onDigit('3')">3</button>
+        <button class="btn btn-operator" onclick="onOperator('+')">+</button>
+        <button class="btn btn-equals span-2" style="grid-row: span 2;" onclick="onEquals()">=</button>
+
+        <button class="btn btn-number span-2" onclick="onDigit('0')">0</button>
+        <button class="btn btn-number" onclick="onDigit('.')">.</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ICT BASE CONVERTER -->
+    <!-- =================================================================== -->
+    <div class="view hidden" id="view-BASE">
+      <div style="font-weight:600; font-size:14px; margin-bottom:8px;">ICT Base Converter</div>
+
+      <div class="mode-bar" id="base-chips">
+        <button class="chip active" onclick="selectBase('DEC')">DEC</button>
+        <button class="chip" onclick="selectBase('BIN')">BIN</button>
+        <button class="chip" onclick="selectBase('OCT')">OCT</button>
+        <button class="chip" onclick="selectBase('HEX')">HEX</button>
+      </div>
+
+      <div class="ict-card" id="base-results">
+        <div class="ict-row selected" id="row-dec"><span>DEC (Base 10):</span> <span class="ict-val" id="base-dec">0</span></div>
+        <div class="ict-row" id="row-bin"><span>BIN (Base 2):</span> <span class="ict-val" id="base-bin">0</span></div>
+        <div class="ict-row" id="row-oct"><span>OCT (Base 8):</span> <span class="ict-val" id="base-oct">0</span></div>
+        <div class="ict-row" id="row-hex"><span>HEX (Base 16):</span> <span class="ict-val" id="base-hex">0</span></div>
+      </div>
+
+      <div class="keypad grid-6" style="margin-bottom:8px;">
+        <button class="btn btn-sci" data-char="A" onclick="onBaseDigit('A')">A</button>
+        <button class="btn btn-sci" data-char="B" onclick="onBaseDigit('B')">B</button>
+        <button class="btn btn-sci" data-char="C" onclick="onBaseDigit('C')">C</button>
+        <button class="btn btn-sci" data-char="D" onclick="onBaseDigit('D')">D</button>
+        <button class="btn btn-sci" data-char="E" onclick="onBaseDigit('E')">E</button>
+        <button class="btn btn-sci" data-char="F" onclick="onBaseDigit('F')">F</button>
+      </div>
+
+      <div class="keypad grid-3" style="grid-template-columns: repeat(3, 1fr);">
+        <button class="btn btn-function" onclick="onBaseClear()">C</button>
+        <button class="btn btn-function span-2" onclick="onBaseDelete()">⌫</button>
+
+        <button class="btn btn-number" data-char="7" onclick="onBaseDigit('7')">7</button>
+        <button class="btn btn-number" data-char="8" onclick="onBaseDigit('8')">8</button>
+        <button class="btn btn-number" data-char="9" onclick="onBaseDigit('9')">9</button>
+
+        <button class="btn btn-number" data-char="4" onclick="onBaseDigit('4')">4</button>
+        <button class="btn btn-number" data-char="5" onclick="onBaseDigit('5')">5</button>
+        <button class="btn btn-number" data-char="6" onclick="onBaseDigit('6')">6</button>
+
+        <button class="btn btn-number" data-char="1" onclick="onBaseDigit('1')">1</button>
+        <button class="btn btn-number" data-char="2" onclick="onBaseDigit('2')">2</button>
+        <button class="btn btn-number" data-char="3" onclick="onBaseDigit('3')">3</button>
+
+        <button class="btn btn-number span-3" data-char="0" onclick="onBaseDigit('0')">0</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: ICT DATA STORAGE CONVERTER -->
+    <!-- =================================================================== -->
+    <div class="view hidden" id="view-STORAGE">
+      <div style="font-weight:600; font-size:14px; margin-bottom:8px;">ICT Storage Converter</div>
+
+      <div class="mode-bar" id="storage-chips">
+        <button class="chip" data-unit="BIT" onclick="selectUnit('BIT')">Bit</button>
+        <button class="chip" data-unit="BYTE" onclick="selectUnit('BYTE')">Byte</button>
+        <button class="chip" data-unit="KIB" onclick="selectUnit('KIB')">KiB</button>
+        <button class="chip" data-unit="KB" onclick="selectUnit('KB')">KB</button>
+        <button class="chip" data-unit="MIB" onclick="selectUnit('MIB')">MiB</button>
+        <button class="chip active" data-unit="MB" onclick="selectUnit('MB')">MB</button>
+        <button class="chip" data-unit="GIB" onclick="selectUnit('GIB')">GiB</button>
+        <button class="chip" data-unit="GB" onclick="selectUnit('GB')">GB</button>
+      </div>
+
+      <div class="ict-card">
+        <div class="ict-row"><span>Bits (b):</span> <span class="ict-val" id="st-bit">0</span></div>
+        <div class="ict-row"><span>Bytes (B):</span> <span class="ict-val" id="st-byte">0</span></div>
+        <div class="ict-row"><span>Kibibytes (KiB):</span> <span class="ict-val" id="st-kib">0</span></div>
+        <div class="ict-row"><span>Kilobytes (KB):</span> <span class="ict-val" id="st-kb">0</span></div>
+        <div class="ict-row"><span>Mebibytes (MiB):</span> <span class="ict-val" id="st-mib">0</span></div>
+        <div class="ict-row"><span>Megabytes (MB):</span> <span class="ict-val" id="st-mb">0</span></div>
+        <div class="ict-row"><span>Gibibytes (GiB):</span> <span class="ict-val" id="st-gib">0</span></div>
+        <div class="ict-row"><span>Gigabytes (GB):</span> <span class="ict-val" id="st-gb">0</span></div>
+      </div>
+
+      <div class="keypad grid-3" style="grid-template-columns: repeat(3, 1fr);">
+        <button class="btn btn-function" onclick="onStorageClear()">C</button>
+        <button class="btn btn-function span-2" onclick="onStorageDelete()">⌫</button>
+
+        <button class="btn btn-number" onclick="onStorageDigit(7)">7</button>
+        <button class="btn btn-number" onclick="onStorageDigit(8)">8</button>
+        <button class="btn btn-number" onclick="onStorageDigit(9)">9</button>
+
+        <button class="btn btn-number" onclick="onStorageDigit(4)">4</button>
+        <button class="btn btn-number" onclick="onStorageDigit(5)">5</button>
+        <button class="btn btn-number" onclick="onStorageDigit(6)">6</button>
+
+        <button class="btn btn-number" onclick="onStorageDigit(1)">1</button>
+        <button class="btn btn-number" onclick="onStorageDigit(2)">2</button>
+        <button class="btn btn-number" onclick="onStorageDigit(3)">3</button>
+
+        <button class="btn btn-number span-2" onclick="onStorageDigit(0)">0</button>
+        <button class="btn btn-number" onclick="onStorageDecimal()">.</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

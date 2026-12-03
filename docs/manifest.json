@@ -1,0 +1,9 @@
+{
+  "name": "Advanced ICT Calculator",
+  "short_name": "Calculator",
+  "description": "Advanced Scientific & ICT Calculator PWA for iOS, Android and Web",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#6750a4"
+}
